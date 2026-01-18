@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <record id="view_production_lot_form_inherit_lims" model="ir.ui.view">
-        <field name="name">stock.lot.form.inherit.lims</field>
+    
+    <!-- Extend Stock Lot Form View to add Breath Test Smart Button -->
+    <record id="view_stock_lot_form_inherit_breath_test" model="ir.ui.view">
+        <field name="name">stock.lot.form.inherit.breath.test</field>
         <field name="model">stock.lot</field>
         <field name="inherit_id" ref="stock.view_production_lot_form"/>
         <field name="arch" type="xml">
@@ -11,9 +13,10 @@
                         class="oe_stat_button"
                         icon="fa-flask"
                         invisible="breath_test_count == 0">
-                    <field name="breath_test_count" widget="statinfo" string="Breath Tests"/>
+                    <field name="breath_test_count" widget="statinfo" string="Tests"/>
                 </button>
             </div>
         </field>
     </record>
+
 </odoo>

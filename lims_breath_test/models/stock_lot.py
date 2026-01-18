@@ -1,22 +1,33 @@
+# -*- coding: utf-8 -*-
 from odoo import models, fields, api
+
 
 class StockLot(models.Model):
     _inherit = 'stock.lot'
 
-    # FIXED: The second argument must match the field name in breath.test.session ('lot_id')
-    breath_test_ids = fields.One2many('breath.test.session', 'lot_id', string='Breath Tests')
-    breath_test_count = fields.Integer(compute='_compute_breath_test_count', string='Breath Tests Count')
+    breath_test_count = fields.Integer(
+        string='Breath Tests',
+        compute='_compute_breath_test_count'
+    )
+    
+    breath_test_ids = fields.One2many(
+        'breath.test.session',
+        'kit_id',
+        string='Related Breath Tests'
+    )
 
-    @api.depends('breath_test_ids')
     def _compute_breath_test_count(self):
         for lot in self:
             lot.breath_test_count = len(lot.breath_test_ids)
 
     def action_view_breath_tests(self):
+        """Smart button to view breath tests associated with this lot"""
         self.ensure_one()
-        action = self.env.ref('lims_breath_test.action_breath_test_session').read()[0]
-        # FIXED: Domain must search on 'lot_id'
-        action['domain'] = [('lot_id', '=', self.id)]
-        # FIXED: Context default must be 'default_lot_id'
-        action['context'] = {'default_lot_id': self.id}
-        return action
+        return {
+            'name': 'Breath Test Results',
+            'type': 'ir.actions.act_window',
+            'res_model': 'breath.test.session',
+            'view_mode': 'list,form',
+            'domain': [('kit_id', '=', self.id)],
+            'context': {'default_kit_id': self.id}
+        }
