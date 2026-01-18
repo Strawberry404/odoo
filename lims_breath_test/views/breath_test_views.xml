@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Search View -->
+    <record id="view_breath_test_session_search" model="ir.ui.view">
+        <field name="name">breath.test.session.search</field>
+        <field name="model">breath.test.session</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="patient_id"/>
+                <field name="substrate"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_breath_test_session_tree" model="ir.ui.view">
+        <field name="name">breath.test.session.tree</field>
+        <field name="model">breath.test.session</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="test_date"/>
+                <field name="patient_id"/>
+                <field name="substrate"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_breath_test_session_form" model="ir.ui.view">
+        <field name="name">breath.test.session.form</field>
+        <field name="model">breath.test.session</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_received" string="Mark Received" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_analyze" string="Analyze" type="object" class="oe_highlight" invisible="state != 'received'"/>
+                    <button name="action_validate" string="Validate" type="object" class="oe_highlight" invisible="state != 'analyzing'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="patient_id"/>
+                        <field name="lot_id"/>
+                        <field name="substrate"/>
+                        <field name="test_date"/>
+                    </group>
+                    <notebook>
+                        <page string="Measurements">
+                            <field name="measurement_ids">
+                                <list editable="bottom">
+                                    <field name="time_point"/>
+                                    <field name="h2_ppm"/>
+                                    <field name="ch4_ppm"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Diagnosis">
+                            <field name="diagnosis"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_breath_test_session" model="ir.actions.act_window">
+        <field name="name">Breath Tests</field>
+        <field name="res_model">breath.test.session</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu Items -->
+    <menuitem id="menu_lims_root" name="LIMS" sequence="10"/>
+    <menuitem id="menu_breath_test_root" name="Breath Tests" parent="menu_lims_root" sequence="10"/>
+    <menuitem id="menu_breath_test_session" name="Sessions" parent="menu_breath_test_root" action="action_breath_test_session" sequence="10"/>
+</odoo>

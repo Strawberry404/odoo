@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_breath_test_session" model="ir.sequence">
+            <field name="name">Breath Test Session</field>
+            <field name="code">breath.test.session</field>
+            <field name="prefix">BT/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

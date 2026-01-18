@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_breath_test_session_user,breath.test.session.user,model_breath_test_session,group_lims_user,1,1,1,0
+access_breath_test_session_manager,breath.test.session.manager,model_breath_test_session,group_lims_manager,1,1,1,1
+access_breath_test_line_user,breath.test.line.user,model_breath_test_line,group_lims_user,1,1,1,0
+access_breath_test_line_manager,breath.test.line.manager,model_breath_test_line,group_lims_manager,1,1,1,1
