@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Report Definition -->
+    <record id="action_report_breath_test" model="ir.actions.report">
+        <field name="name">Breath Test Certificate</field>
+        <field name="model">breath.test.session</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">lims_breath_test.report_breath_test_document</field>
+        <field name="report_file">lims_breath_test.report_breath_test_document</field>
+        <field name="binding_model_id" ref="model_breath_test_session"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Breath_Test_%s' % (object.name).replace('/', '_')</field>
+    </record>
+
+</odoo>

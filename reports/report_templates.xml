@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Report Template for Certificate of Analysis -->
+    <template id="report_breath_test_document">
+        <t t-call="web.external_layout">
+            <t t-foreach="docs" t-as="o">
+                <div class="page">
+                    <div class="oe_structure"/>
+                    
+                    <!-- Header -->
+                    <div class="row mt-4 mb-3">
+                        <div class="col-12">
+                            <h2 class="text-center">
+                                <strong>BREATH TEST - CERTIFICATE OF ANALYSIS</strong>
+                            </h2>
+                            <h4 class="text-center text-muted">
+                                <span t-field="o.name"/>
+                            </h4>
+                        </div>
+                    </div>
+
+                    <!-- Patient & Test Information -->
+                    <div class="row mt-3">
+                        <div class="col-6">
+                            <table class="table table-sm table-borderless">
+                                <tr>
+                                    <td><strong>Patient:</strong></td>
+                                    <td><span t-field="o.patient_id"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Test Kit S/N:</strong></td>
+                                    <td><span t-field="o.kit_id"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Substrate:</strong></td>
+                                    <td><span t-field="o.substrate"/></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-6">
+                            <table class="table table-sm table-borderless">
+                                <tr>
+                                    <td><strong>Test Date:</strong></td>
+                                    <td><span t-field="o.test_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Status:</strong></td>
+                                    <td>
+                                        <span t-field="o.state" 
+                                              class="badge badge-success" 
+                                              t-if="o.state == 'validated'"/>
+                                        <span t-field="o.state" 
+                                              class="badge badge-info" 
+                                              t-else=""/>
+                                    </td>
+                                </tr>
+                                <tr t-if="o.validator_id">
+                                    <td><strong>Validated By:</strong></td>
+                                    <td><span t-field="o.validator_id"/></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Summary Statistics -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <h4>Summary Statistics</h4>
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr class="table-active">
+                                        <th>Parameter</th>
+                                        <th class="text-right">H2 (ppm)</th>
+                                        <th class="text-right">CH4 (ppm)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Baseline (T=0)</td>
+                                        <td class="text-right"><span t-field="o.baseline_h2"/></td>
+                                        <td class="text-right"><span t-field="o.baseline_ch4"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Maximum Value</td>
+                                        <td class="text-right"><span t-field="o.max_h2"/></td>
+                                        <td class="text-right"><span t-field="o.max_ch4"/></td>
+                                    </tr>
+                                    <tr class="table-active">
+                                        <td><strong>Rise from Baseline</strong></td>
+                                        <td class="text-right"><strong><span t-field="o.h2_rise"/></strong></td>
+                                        <td class="text-right">-</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Measurements -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <h4>Detailed Measurements</h4>
+                            <table class="table table-sm table-bordered">
+                                <thead>
+                                    <tr class="table-active">
+                                        <th>Time (min)</th>
+                                        <th class="text-right">H2 (ppm)</th>
+                                        <th class="text-right">CH4 (ppm)</th>
+                                        <th class="text-right">CO2 (ppm)</th>
+                                        <th class="text-center">Symptoms (0-10)</th>
+                                        <th>Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="o.measurement_ids.sorted(key=lambda r: r.time_point)" t-as="line">
+                                        <td><span t-field="line.time_point"/></td>
+                                        <td class="text-right"><span t-field="line.h2_ppm"/></td>
+                                        <td class="text-right"><span t-field="line.ch4_ppm"/></td>
+                                        <td class="text-right"><span t-field="line.co2_ppm"/></td>
+                                        <td class="text-center">
+                                            <span t-field="line.symptom_severity" 
+                                                  t-att-class="'badge badge-danger' if line.symptom_severity &gt; 7 else 'badge badge-warning' if line.symptom_severity &gt; 4 else ''"/>
+                                        </td>
+                                        <td><span t-field="line.notes"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Diagnosis Section -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <h4>Clinical Interpretation</h4>
+                            <div class="alert alert-info" role="alert">
+                                <pre style="white-space: pre-wrap; font-family: inherit; margin: 0;"><span t-field="o.diagnosis"/></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Notes -->
+                    <div class="row mt-3" t-if="o.notes">
+                        <div class="col-12">
+                            <h4>Additional Notes</h4>
+                            <p><span t-field="o.notes"/></p>
+                        </div>
+                    </div>
+
+                    <!-- Signature Section -->
+                    <div class="row mt-5" t-if="o.state == 'validated'">
+                        <div class="col-6 offset-6">
+                            <div class="text-center">
+                                <hr style="border-top: 1px solid #000; width: 80%;"/>
+                                <p>
+                                    <strong><span t-field="o.validator_id"/></strong><br/>
+                                    <small>Authorized Validator</small><br/>
+                                    <small><span t-field="o.validation_date" t-options="{'widget': 'datetime'}"/></small>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer Notice -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <p class="text-muted text-center" style="font-size: 0.85em;">
+                                <em>This report is generated electronically and is valid without a physical signature. 
+                                Results should be interpreted by a qualified healthcare professional in conjunction with clinical presentation.</em>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="oe_structure"/>
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>
